@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viadorer - Luxury Travel Experiences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>VIADORER</h1>
+                <p class="tagline">TRAVEL ON YOUR OWN TERMS</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="wine-travel.html">Food & Drink</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container-fluid">
+            <div class="slideshow-container">
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_Expansive_view_of_the_historic_French_vineyards_n_c4d8f2a6-bf8a-4cf3-8b17-3221af0dc3e9_2.png" alt="Historic French vineyards">
+                </div>
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_A_glass_of_Burgundy_wine_placed_on_a_rustic_stone_70609fb2-c842-41aa-b71e-f4ca9296e6c0_1.png" alt="Burgundy wine on rustic stone table">
+                </div>
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_An_interior_view_of_a_functionalist-style_villa_w_d5a93c19-359a-40d7-b846-d01d557d07af_0.png" alt="Functionalist-style villa interior">
+                </div>
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_Mlad_ena_sed_na_balkon_svho_bytu_s_vhledem_na_mst_f61dd387-9320-489d-b558-c5b914fa9267_0.png" alt="Woman on balcony with city view">
+                </div>
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_Mlad_ena_sed_na_balkon_svho_bytu_s_vhledem_na_mst_f61dd387-9320-489d-b558-c5b914fa9267_1.png" alt="Woman enjoying view from apartment">
+                </div>
+                <div class="mySlides fade">
+                    <img src="images/u9534644866_Coffee__Ink__Umn_kter_inspiruje_A_skilled_tattoo__dd57922c-808d-423e-b161-c7c0b4141aed_2.png" alt="Coffee and art inspiration">
+                </div>
+                
+                <!-- Navigation dots -->
+                <div class="dots-container">
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <h2>DISCOVER THE WORLD WITHOUT TOUR GUIDES</h2>
+                <a href="destinations.html" class="btn">EXPLORE DESTINATIONS</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-posts">
+        <div class="container-fluid">
+            <h2 class="section-title">BEST EXPERIENCES</h2>
+            <div class="trips-container">
+                <div class="trip-scroll">
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_breathtaking_luxury_villa_hidden_in_a_lush_jung_741d0d36-bf81-4626-9084-d2b444f9f484_1.png" alt="Hidden villa in Bali">
+                            <div class="trip-tags">
+                                <span class="trip-tag luxury"><i class="fas fa-gem"></i> Luxury</span>
+                                <span class="trip-tag tropical"><i class="fas fa-leaf"></i> Tropical</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">INDONESIA</span>
+                            <h3>HIDDEN VILLAS OF BALI</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-bed"></i> 5-star</span>
+                                <span><i class="fas fa-umbrella-beach"></i> Private</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_Expansive_view_of_the_historic_French_vineyards_n_c4d8f2a6-bf8a-4cf3-8b17-3221af0dc3e9_2.png" alt="French vineyards">
+                            <div class="trip-tags">
+                                <span class="trip-tag wine"><i class="fas fa-wine-glass-alt"></i> Wine</span>
+                                <span class="trip-tag culture"><i class="fas fa-landmark"></i> Culture</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">FRANCE</span>
+                            <h3>VINEYARDS OF BURGUNDY</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-utensils"></i> Gourmet</span>
+                                <span><i class="fas fa-hiking"></i> Tours</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_cozy_yet_elegant_cabin_in_the_snowy_mountains_o_4f02b5ff-aa4f-4200-86e9-02ce134b21e7_1.png" alt="Swiss mountain cabin">
+                            <div class="trip-tags">
+                                <span class="trip-tag snow"><i class="fas fa-snowflake"></i> Winter</span>
+                                <span class="trip-tag cozy"><i class="fas fa-fire"></i> Cozy</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">SWITZERLAND</span>
+                            <h3>ALPINE RETREATS</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-skiing"></i> Ski-in</span>
+                                <span><i class="fas fa-hot-tub"></i> Hot tub</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_hyper-luxurious_living_space_on_a_modern_yacht__9671ce82-8027-4ba0-9d05-356ac157be08_2.png" alt="Luxury yacht">
+                            <div class="trip-tags">
+                                <span class="trip-tag marine"><i class="fas fa-ship"></i> Yacht</span>
+                                <span class="trip-tag exclusive"><i class="fas fa-star"></i> VIP</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">GREECE</span>
+                            <h3>AEGEAN YACHT ADVENTURE</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-compass"></i> Island Hopping</span>
+                                <span><i class="fas fa-glass-cheers"></i> All-inclusive</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_luxurious_modern_villa_on_stilts_over_crystal-c_97741a94-f289-490e-8880-bf24ac20b117_0.png" alt="Maldives water villa">
+                            <div class="trip-tags">
+                                <span class="trip-tag water"><i class="fas fa-water"></i> Overwater</span>
+                                <span class="trip-tag romantic"><i class="fas fa-heart"></i> Romantic</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">MALDIVES</span>
+                            <h3>OVERWATER PARADISE</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-swimming-pool"></i> Private pool</span>
+                                <span><i class="fas fa-fish"></i> Snorkeling</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_breathtaking_luxury_home_situated_on_a_cliff_ov_ec56fe00-ce5a-40bd-8559-7854c73ac2b6_2.png" alt="Cliff villa">
+                            <div class="trip-tags">
+                                <span class="trip-tag scenic"><i class="fas fa-mountain"></i> Scenic</span>
+                                <span class="trip-tag luxury"><i class="fas fa-gem"></i> Luxury</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">SPAIN</span>
+                            <h3>MEDITERRANEAN CLIFFTOP VILLAS</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-infinity"></i> Infinity pool</span>
+                                <span><i class="fas fa-eye"></i> Ocean views</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_stunning_aerial_view_of_a_luxurious_modern_hous_028692ab-2a30-43be-abfe-b0d97b2a8170_0.png" alt="California luxury homes">
+                            <div class="trip-tags">
+                                <span class="trip-tag modern"><i class="fas fa-cubes"></i> Modern</span>
+                                <span class="trip-tag design"><i class="fas fa-paint-brush"></i> Design</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">USA</span>
+                            <h3>CALIFORNIA DREAM HOMES</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-car"></i> Supercar rental</span>
+                                <span><i class="fas fa-film"></i> Celebrity tours</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_cozy_yet_elegant_cabin_in_the_snowy_mountains_o_5acab6dd-88da-4d51-8fda-3492ab9aac87_0.png" alt="Norway cabin">
+                            <div class="trip-tags">
+                                <span class="trip-tag aurora"><i class="fas fa-moon"></i> Northern Lights</span>
+                                <span class="trip-tag remote"><i class="fas fa-tree"></i> Remote</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">NORWAY</span>
+                            <h3>FJORD HIDEAWAYS</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-route"></i> Wilderness</span>
+                                <span><i class="fas fa-camera"></i> Photography</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_An_interior_view_of_a_functionalist-style_villa_w_d5a93c19-359a-40d7-b846-d01d557d07af_0.png" alt="Prague modernist villa">
+                            <div class="trip-tags">
+                                <span class="trip-tag architecture"><i class="fas fa-building"></i> Architecture</span>
+                                <span class="trip-tag history"><i class="fas fa-history"></i> Historic</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">CZECH REPUBLIC</span>
+                            <h3>PRAGUE MODERNIST ARCHITECTURE</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-map-marked-alt"></i> Private tours</span>
+                                <span><i class="fas fa-cocktail"></i> VIP access</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-card glass-card">
+                        <div class="trip-image">
+                            <img src="images/u9534644866_A_luxurious_family_home_exterior_in_a_modern_arch_79afac09-b8fc-422f-8681-d24b4e78ec2c_1.png" alt="Australian beach house">
+                            <div class="trip-tags">
+                                <span class="trip-tag beach"><i class="fas fa-umbrella-beach"></i> Beach</span>
+                                <span class="trip-tag family"><i class="fas fa-users"></i> Family</span>
+                            </div>
+                        </div>
+                        <div class="trip-content">
+                            <span class="trip-category">AUSTRALIA</span>
+                            <h3>SYDNEY BEACH HOUSES</h3>
+                            <div class="trip-features">
+                                <span><i class="fas fa-sun"></i> Beachfront</span>
+                                <span><i class="fas fa-shuttle-van"></i> Concierge</span>
+                            </div>
+                            <a href="#" class="read-more">EXPLORE</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-controls">
+                    <button class="scroll-btn scroll-left" aria-label="Scroll left">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="scroll-btn scroll-right" aria-label="Scroll right">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+<!-- BEST FOODIE SECTION -->
+<section class="best-foodie full-width">
+    <div class="container-fluid">
+        <div class="section-header">
+            <h2>BEST FOODIE EXPERIENCES</h2>
+            <p>Discover the most delicious culinary adventures around the world</p>
+        </div>
+        
+        <div class="trips-container">
+            <div class="trip-scroll food-scroll">
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_TUSCAN_PASTA_MASTERCLASS_--ar_43_--v_6.1_7858d595-5d1c-441e-a8fa-e94b667bb9fd_0.png" alt="Italian pasta">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-utensils"></i> Italian</span>
+                            <span class="trip-tag"><i class="fas fa-cheese"></i> Pasta</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">ITALY</span>
+                        <h3>TUSCAN PASTA MASTERCLASS</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-clock"></i> 4 hours</span>
+                            <span><i class="fas fa-user-friends"></i> Small group</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_TOKYO_SUSHI_EXPERIENCE_--ar_43_--v_6.1_26008b11-86f5-440c-b7af-52c9243be771_3.png" alt="Sushi preparation">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-fish"></i> Japanese</span>
+                            <span class="trip-tag"><i class="fas fa-star"></i> Premium</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">JAPAN</span>
+                        <h3>TOKYO SUSHI EXPERIENCE</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-award"></i> Michelin chef</span>
+                            <span><i class="fas fa-glass-martini-alt"></i> Sake pairing</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_PARISIAN_PASTRY_WORKSHOP_--ar_43_--v_6.1_3f66d97c-65ac-4037-8e2e-d45f9e0b1f18_3.png" alt="French pastries">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-bread-slice"></i> Pastry</span>
+                            <span class="trip-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">FRANCE</span>
+                        <h3>PARISIAN PASTRY WORKSHOP</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-mortar-pestle"></i> Hands-on</span>
+                            <span><i class="fas fa-graduation-cap"></i> Expert guidance</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_BARCELONA_TAPAS_TOUR_--ar_43_--v_6.1_89c6bd1b-87e6-46ca-aaa2-33f7f5ff4e88_0.png" alt="Spanish tapas">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-pepper-hot"></i> Spanish</span>
+                            <span class="trip-tag"><i class="fas fa-wine-glass-alt"></i> Wine</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">SPAIN</span>
+                        <h3>BARCELONA TAPAS TOUR</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-walking"></i> Food walk</span>
+                            <span><i class="fas fa-map-marked-alt"></i> 5 venues</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_AEGEAN_SEAFOOD_EXPERIENCE_--ar_43_--v_6.1_be34ea4e-d836-4a42-bcb1-1f73c3963398_0.png" alt="Greek seafood">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-fish"></i> Seafood</span>
+                            <span class="trip-tag"><i class="fas fa-lemon"></i> Fresh</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">GREECE</span>
+                        <h3>AEGEAN SEAFOOD EXPERIENCE</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-water"></i> Oceanfront</span>
+                            <span><i class="fas fa-fish"></i> Catch of the day</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_MARRAKECH_COOKING_CLASS_--ar_43_--v_6.1_0b76b811-52aa-4b8b-947b-26f32177e800_0.png" alt="Moroccan cuisine">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-drumstick-bite"></i> Tagine</span>
+                            <span class="trip-tag"><i class="fas fa-mortar-pestle"></i> Spices</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">MOROCCO</span>
+                        <h3>MARRAKECH COOKING CLASS</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-shopping-basket"></i> Market visit</span>
+                            <span><i class="fas fa-home"></i> Home-cooked</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_KERALA_SPICE_JOURNEY_--ar_43_--v_6.1_be2447d1-134e-46d3-a053-63309b5a4817_0.png" alt="Indian curry">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-seedling"></i> Vegetarian</span>
+                            <span class="trip-tag"><i class="fas fa-fire-alt"></i> Curry</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">INDIA</span>
+                        <h3>KERALA SPICE JOURNEY</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-leaf"></i> Farm to table</span>
+                            <span><i class="fas fa-users"></i> Family recipes</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="trip-card glass-card">
+                    <div class="trip-image">
+                        <img src="images/u9534644866_BANGKOK_STREET_FOOD_SAFARI_--ar_43_--v_6.1_5664e523-64f6-40a7-8f26-a85cd8449d4b_3.png" alt="Thai street food">
+                        <div class="trip-tags">
+                            <span class="trip-tag"><i class="fas fa-fire"></i> Spicy</span>
+                            <span class="trip-tag"><i class="fas fa-street-view"></i> Street food</span>
+                        </div>
+                    </div>
+                    <div class="trip-content">
+                        <span class="trip-category">THAILAND</span>
+                        <h3>BANGKOK STREET FOOD SAFARI</h3>
+                        <div class="trip-features">
+                            <span><i class="fas fa-motorcycle"></i> Scooter tour</span>
+                            <span><i class="fas fa-utensils"></i> 8+ dishes</span>
+                        </div>
+                        <a href="#" class="read-more">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-controls">
+                <button class="scroll-btn scroll-left food" aria-label="Scroll left">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="scroll-btn scroll-right food" aria-label="Scroll right">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">TRAVEL CATEGORIES</h2>
+            <div class="category-grid">
+                <a href="#" class="category-item" style="background-image: url('images/wine.jpg')">
+                    <div class="category-overlay">
+                        <h3>WINE ADVENTURES</h3>
+                    </div>
+                </a>
+                <a href="#" class="category-item" style="background-image: url('images/food.jpg')">
+                    <div class="category-overlay">
+                        <h3>CULINARY JOURNEYS</h3>
+                    </div>
+                </a>
+                <a href="#" class="category-item" style="background-image: url('images/hidden.jpg')">
+                    <div class="category-overlay">
+                        <h3>HIDDEN GEMS</h3>
+                    </div>
+                </a>
+                <a href="#" class="category-item" style="background-image: url('images/cultural.jpg')">
+                    <div class="category-overlay">
+                        <h3>CULTURAL EXPERIENCES</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-preview">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/author.jpg" alt="About Viadorer">
+                </div>
+                <div class="about-content glass-card">
+                    <h2 class="section-title">WHO'S BEHIND VIADORER?</h2>
+                    <p>Viadorer was born from a passion for discovering the authentic soul of destinations through their flavors, traditions, and untold stories.</p>
+                    <p>Each journey is an opportunity to go beneath the surface and connect with places in meaningful ways, as only an experienced traveler can.</p>
+                    <a href="about.html" class="btn btn-secondary">READ MY STORY</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="instagram-feed">
+        <div class="container-fluid p-0">
+            <h2 class="section-title">TRAVEL MOMENTS</h2>
+            <div class="instagram-grid">
+                <!-- Fotky z cestování -->
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_breathtaking_luxury_home_situated_on_a_cliff_ov_49285e88-92e2-4ca6-8e94-94757d312049_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_breathtaking_luxury_home_situated_on_a_cliff_ov_ec56fe00-ce5a-40bd-8559-7854c73ac2b6_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_breathtaking_luxury_home_situated_on_a_cliff_ov_ec56fe00-ce5a-40bd-8559-7854c73ac2b6_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_breathtaking_luxury_villa_hidden_in_a_lush_jung_741d0d36-bf81-4626-9084-d2b444f9f484_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_cozy_yet_elegant_cabin_in_the_snowy_mountains_o_4f02b5ff-aa4f-4200-86e9-02ce134b21e7_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_cozy_yet_elegant_cabin_in_the_snowy_mountains_o_5acab6dd-88da-4d51-8fda-3492ab9aac87_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_glass_of_Burgundy_wine_placed_on_a_rustic_stone_70609fb2-c842-41aa-b71e-f4ca9296e6c0_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_hyper-luxurious_living_space_on_a_modern_yacht__4ca89479-5c4c-4c7c-a931-2f1689380dd5_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_hyper-luxurious_living_space_on_a_modern_yacht__9671ce82-8027-4ba0-9d05-356ac157be08_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_luxurious_family_home_exterior_in_a_modern_arch_79afac09-b8fc-422f-8681-d24b4e78ec2c_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_luxurious_family_home_interior_and_exterior._In_09a4c657-005b-494c-a624-c9f226b06d83_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_luxurious_modern_villa_on_stilts_over_crystal-c_97741a94-f289-490e-8880-bf24ac20b117_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_modern_luxury_home_exterior_with_a_sleek_garage_487a76ef-f23e-4ea3-9d35-bba43fa61724_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_A_stunning_aerial_view_of_a_luxurious_modern_hous_028692ab-2a30-43be-abfe-b0d97b2a8170_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_An_interior_view_of_a_functionalist-style_villa_w_d5a93c19-359a-40d7-b846-d01d557d07af_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_Expansive_view_of_the_historic_French_vineyards_n_c4d8f2a6-bf8a-4cf3-8b17-3221af0dc3e9_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_Mlad_ena_sed_na_balkon_svho_bytu_s_vhledem_na_mst_f61dd387-9320-489d-b558-c5b914fa9267_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_Mlad_ena_sed_na_balkon_svho_bytu_s_vhledem_na_mst_f61dd387-9320-489d-b558-c5b914fa9267_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_bytov_interiry_vetn_koupelny_a_kuchyn_a_obvacho_p_3042a5e7-c7b5-4bd0-9886-a0b76882c77c_2.png')"></div>
+                <!-- Fotky jídla -->
+                <div class="instagram-item" style="background-image: url('images/u9534644866_AEGEAN_SEAFOOD_EXPERIENCE_--ar_43_--v_6.1_be34ea4e-d836-4a42-bcb1-1f73c3963398_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_AEGEAN_SEAFOOD_EXPERIENCE_--ar_43_--v_6.1_be34ea4e-d836-4a42-bcb1-1f73c3963398_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_BANGKOK_STREET_FOOD_SAFARI_--ar_43_--v_6.1_5664e523-64f6-40a7-8f26-a85cd8449d4b_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_BARCELONA_TAPAS_TOUR_--ar_43_--v_6.1_89c6bd1b-87e6-46ca-aaa2-33f7f5ff4e88_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_BARCELONA_TAPAS_TOUR_--ar_43_--v_6.1_89c6bd1b-87e6-46ca-aaa2-33f7f5ff4e88_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_BARCELONA_TAPAS_TOUR_--ar_43_--v_6.1_89c6bd1b-87e6-46ca-aaa2-33f7f5ff4e88_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_BARCELONA_TAPAS_TOUR_--ar_43_--v_6.1_89c6bd1b-87e6-46ca-aaa2-33f7f5ff4e88_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_KERALA_SPICE_JOURNEY_--ar_43_--v_6.1_be2447d1-134e-46d3-a053-63309b5a4817_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_KERALA_SPICE_JOURNEY_--ar_43_--v_6.1_be2447d1-134e-46d3-a053-63309b5a4817_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_MARRAKECH_COOKING_CLASS_--ar_43_--v_6.1_0b76b811-52aa-4b8b-947b-26f32177e800_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_MARRAKECH_COOKING_CLASS_--ar_43_--v_6.1_0b76b811-52aa-4b8b-947b-26f32177e800_1.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_MARRAKECH_COOKING_CLASS_--ar_43_--v_6.1_0b76b811-52aa-4b8b-947b-26f32177e800_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_MARRAKECH_COOKING_CLASS_--ar_43_--v_6.1_0b76b811-52aa-4b8b-947b-26f32177e800_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_PARISIAN_PASTRY_WORKSHOP_--ar_43_--v_6.1_3f66d97c-65ac-4037-8e2e-d45f9e0b1f18_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_TOKYO_SUSHI_EXPERIENCE_--ar_43_--v_6.1_26008b11-86f5-440c-b7af-52c9243be771_2.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_TOKYO_SUSHI_EXPERIENCE_--ar_43_--v_6.1_26008b11-86f5-440c-b7af-52c9243be771_3.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_TUSCAN_PASTA_MASTERCLASS_--ar_43_--v_6.1_7858d595-5d1c-441e-a8fa-e94b667bb9fd_0.png')"></div>
+                <div class="instagram-item" style="background-image: url('images/u9534644866_TUSCAN_PASTA_MASTERCLASS_--ar_43_--v_6.1_7858d595-5d1c-441e-a8fa-e94b667bb9fd_1.png')"></div>
+            </div>
+            <a href="https://instagram.com/viadorer" class="btn btn-secondary" target="_blank">FOLLOW ON INSTAGRAM</a>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="section-title">JOIN THE JOURNEY</h2>
+            <p>Subscribe to receive travel tips, hidden gems, and exclusive guides straight to your inbox.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email" required>
+                <button type="submit" class="btn">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>VIADORER</h3>
+                    <p>Authentic travel experiences focusing on wine, food, and cultural immersion.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="destinations.html">DESTINATIONS</a></li>
+                        <li><a href="wine-travel.html">FOOD & DRINK</a></li>
+                        <li><a href="about.html">ABOUT</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>CONNECT</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Viadorer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
