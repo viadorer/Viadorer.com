@@ -1,0 +1,506 @@
+// Viadorer - "Your 30" Database Schema
+// Kurátorsky ověřená místa s personalizací podle vibe pasu
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USERS & AUTHENTICATION
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Vibe Pas - user preferences
+  vibePas       VibePas?
+  
+  // Membership
+  membershipTier MembershipTier @default(FREE)
+  membershipExpiresAt DateTime?
+  
+  // Relations
+  savedPlaces   SavedPlace[]
+  reviews       Review[]
+  waitlistEntry WaitlistEntry?
+  
+  @@map("users")
+}
+
+model VibePas {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Core preferences
+  tempo     Tempo    @default(NORMAL)
+  foodStyle FoodStyle @default(BISTRO)
+  budget    BudgetLevel @default(COMFORT)
+  
+  // Additional preferences
+  quietImportant    Boolean @default(false)
+  designImportant   Boolean @default(false)
+  familyFriendly    Boolean @default(false)
+  remoteWorkFriendly Boolean @default(false)
+  
+  // No-go list (JSON array of tags to avoid)
+  noGoTags  String[] @default([])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("vibe_passes")
+}
+
+enum MembershipTier {
+  FREE        // Waitlist, limited access
+  MEMBER      // Full access to Your 30
+  BLACK       // Early access, concierge, private events
+}
+
+enum Tempo {
+  SLOW
+  NORMAL
+  SPRINT
+}
+
+enum FoodStyle {
+  BAKERY
+  BISTRO
+  FINE_DINING
+}
+
+enum BudgetLevel {
+  SMART     // Essential - best value
+  COMFORT   // Signature - atmosphere & service
+  ICONIC    // Once-in-a-lifetime
+}
+
+// ============================================
+// PLACES (Verified Pool)
+// Reference-based: Google Place ID as key, we add value layer
+// ============================================
+
+model Place {
+  id          String    @id @default(cuid())
+  
+  // ========== GOOGLE MAPS REFERENCE ==========
+  // Primary key for Google integration - DO NOT store Google data, fetch live
+  googlePlaceId   String    @unique  // e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"
+  
+  // Cached for offline/fallback only (refresh periodically)
+  cachedName      String?   // Fetched from Google, may be stale
+  cachedAddress   String?
+  cachedLat       Float?
+  cachedLng       Float?
+  cacheUpdatedAt  DateTime?
+  
+  // ========== VIADORER VALUE LAYER ==========
+  // This is what we add - the curation
+  slug            String    @unique
+  
+  // Location context
+  cityId          String
+  city            City      @relation(fields: [cityId], references: [id])
+  neighborhood    String?   // e.g. "Vinohrady", "Le Marais"
+  
+  // Category & pricing
+  category        PlaceCategory
+  priceLevel      BudgetLevel
+  
+  // ========== CURATOR CONTENT ==========
+  curatorId       String
+  curator         Curator   @relation(fields: [curatorId], references: [id])
+  
+  whyItsHere      String    @db.Text  // "Proč je to tady" - 2-3 věty
+  bestFor         String    @db.Text  // "Pro koho" - typ cestovatele
+  notFor          String?   @db.Text  // "Pro koho NE" - upřímnost
+  truthNote       String    @db.Text  // "Co čekat / nečekat"
+  
+  // ========== TIMING TIPS ==========
+  bestTime        String?   // "Ráno 7-9, před turisty"
+  avoidTime       String?   // "Sobota odpoledne - fronty"
+  seasonalNote    String?   // "V zimě zavřená terasa"
+  
+  // ========== VIBE MATCHING ==========
+  vibeTags        VibeTag[]
+  
+  // ========== VIADORER SCORE (4 dimensions, 1-10) ==========
+  scoreMatch      Float @default(8.0)  // Sedí realita popisu?
+  scoreVibe       Float @default(8.0)  // Atmosféra, pocit
+  scoreValue      Float @default(8.0)  // Poměr cena/zážitek
+  scoreReliability Float @default(8.0) // Konzistence, spolehlivost
+  
+  // Computed overall score (weighted average)
+  // Match 30% + Vibe 30% + Value 25% + Reliability 15%
+  overallScore    Float @default(8.0)
+  
+  // Score metadata
+  reviewCount     Int   @default(0)
+  lastScoreUpdate DateTime?
+  
+  // ========== STATUS ==========
+  status          PlaceStatus @default(TRIAL)
+  isActive        Boolean     @default(true)
+  
+  // ========== COMBINATIONS & ITINERARIES ==========
+  // Places that go well together
+  combinesWith    PlaceCombination[] @relation("PlaceA")
+  combinedWith    PlaceCombination[] @relation("PlaceB")
+  
+  // Itineraries this place belongs to
+  itineraryStops  ItineraryStop[]
+  
+  // ========== USER INTERACTIONS ==========
+  savedBy         SavedPlace[]
+  reviews         Review[]
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([cityId, category])
+  @@index([status, isActive])
+  @@index([googlePlaceId])
+  @@index([overallScore(sort: Desc)])
+  @@map("places")
+}
+
+// ============================================
+// PLACE COMBINATIONS
+// "Tohle místo jde dobře s..."
+// ============================================
+
+model PlaceCombination {
+  id          String  @id @default(cuid())
+  
+  placeAId    String
+  placeA      Place   @relation("PlaceA", fields: [placeAId], references: [id], onDelete: Cascade)
+  
+  placeBId    String
+  placeB      Place   @relation("PlaceB", fields: [placeBId], references: [id], onDelete: Cascade)
+  
+  // Why they work together
+  reason      String  @db.Text  // "Snídaně v pekárně, pak procházka sem"
+  
+  // Timing
+  walkingMinutes  Int?      // Vzdálenost pěšky
+  suggestedOrder  String?   // "A pak B" nebo "B pak A" nebo "jedno nebo druhé"
+  
+  // Type of combination
+  type        CombinationType
+  
+  @@unique([placeAId, placeBId])
+  @@map("place_combinations")
+}
+
+enum CombinationType {
+  SEQUENCE      // A pak B (morning coffee -> walk)
+  ALTERNATIVE   // A nebo B (similar vibe, pick one)
+  NEARBY        // Blízko sebe, dá se spojit
+  CONTRAST      // Zajímavý kontrast (busy market -> quiet garden)
+}
+
+// ============================================
+// ITINERARIES
+// "2 hodiny v Dijonu" / "48 hodin Praha"
+// ============================================
+
+model Itinerary {
+  id          String    @id @default(cuid())
+  
+  name        String    // "2 hodiny ráno v Dijonu"
+  slug        String    @unique
+  description String    @db.Text
+  
+  // Location
+  cityId      String
+  city        City      @relation(fields: [cityId], references: [id])
+  
+  // Duration
+  durationMinutes Int   // 120, 240, 2880 (48h)
+  durationLabel   String // "2 hodiny", "půl dne", "48 hodin"
+  
+  // Type & vibe
+  type        ItineraryType
+  vibeTags    VibeTag[]
+  
+  // Curator
+  curatorId   String
+  curator     Curator   @relation(fields: [curatorId], references: [id])
+  
+  // Stops
+  stops       ItineraryStop[]
+  
+  // Status
+  isPublic    Boolean   @default(false)
+  isFeatured  Boolean   @default(false)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@map("itineraries")
+}
+
+model ItineraryStop {
+  id          String    @id @default(cuid())
+  
+  itineraryId String
+  itinerary   Itinerary @relation(fields: [itineraryId], references: [id], onDelete: Cascade)
+  
+  placeId     String
+  place       Place     @relation(fields: [placeId], references: [id])
+  
+  // Order in itinerary
+  order       Int
+  
+  // Timing
+  suggestedTime   String?   // "8:00" nebo "ráno"
+  durationMinutes Int?      // Kolik času tady strávit
+  
+  // Context for this stop
+  note        String?   @db.Text  // "Tady si dej croissant a kávu"
+  
+  @@unique([itineraryId, order])
+  @@map("itinerary_stops")
+}
+
+enum ItineraryType {
+  QUICK_HIT     // 1-2 hodiny
+  HALF_DAY      // 3-5 hodin
+  FULL_DAY      // 6-10 hodin
+  WEEKEND       // 24-48 hodin
+  EXTENDED      // 3+ dny
+}
+
+enum PlaceCategory {
+  // Accommodation (12 in Top 30)
+  ACCOMMODATION_ESSENTIAL
+  ACCOMMODATION_SIGNATURE
+  ACCOMMODATION_ICONIC
+  
+  // Gastro (12 in Top 30)
+  GASTRO_DAILY_WIN      // Bakeries, bistros
+  GASTRO_SIGNATURE      // Worth a reservation
+  GASTRO_ONCE_IN_CITY   // Highlight of the city
+  
+  // Experiences (6 in Top 30)
+  EXPERIENCE_LOCAL_RITUAL    // Market, walk, sauna
+  EXPERIENCE_CURATED         // Guide, craft, tasting
+  EXPERIENCE_PRIVATE         // Limited, after-hours
+}
+
+enum PlaceStatus {
+  PENDING     // Waiting for review
+  TRIAL       // 30-60 day trial period
+  VERIFIED    // In the pool
+  WAITLIST    // Good but pool is full
+  REJECTED    // Didn't meet standards
+  SUSPENDED   // Temporarily removed
+}
+
+// ============================================
+// VIBE TAGS (for matching)
+// ============================================
+
+model VibeTag {
+  id        String  @id @default(cuid())
+  name      String  @unique
+  slug      String  @unique
+  category  VibeTagCategory
+  
+  places      Place[]
+  itineraries Itinerary[]
+  
+  @@map("vibe_tags")
+}
+
+enum VibeTagCategory {
+  ATMOSPHERE    // quiet, romantic, lively, design
+  FOOD_TYPE     // bakery, wine, seafood, vegetarian
+  ACTIVITY      // walking, cycling, photography
+  TIMING        // morning, evening, weekend
+  SPECIAL       // family, remote-work, pet-friendly
+}
+
+// ============================================
+// CITIES & REGIONS
+// ============================================
+
+model City {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  country     String
+  countryCode String
+  regionId    String?
+  region      Region? @relation(fields: [regionId], references: [id])
+  
+  // Top 30 config
+  isActive    Boolean @default(false)
+  maxPlaces   Int     @default(30)
+  
+  places      Place[]
+  curators    Curator[]
+  itineraries Itinerary[]
+  
+  @@map("cities")
+}
+
+model Region {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  country     String
+  
+  cities      City[]
+  
+  @@map("regions")
+}
+
+// ============================================
+// CURATORS
+// ============================================
+
+model Curator {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  bio         String  @db.Text
+  avatarUrl   String?
+  
+  // Location
+  cityId      String
+  city        City    @relation(fields: [cityId], references: [id])
+  
+  // Status
+  isVerified  Boolean @default(false)
+  isActive    Boolean @default(true)
+  
+  // Stats
+  placesCount Int     @default(0)
+  
+  places      Place[]
+  itineraries Itinerary[]
+  
+  createdAt   DateTime @default(now())
+  
+  @@map("curators")
+}
+
+// ============================================
+// USER INTERACTIONS
+// ============================================
+
+model SavedPlace {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  placeId   String
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  
+  note      String?  @db.Text
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, placeId])
+  @@map("saved_places")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  placeId   String
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  
+  // Vibe-focused ratings (1-5)
+  vibeMatch     Int   // Did it match the description?
+  wouldReturn   Boolean
+  
+  comment       String? @db.Text
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, placeId])
+  @@map("reviews")
+}
+
+// ============================================
+// WAITLIST (Pre-launch)
+// ============================================
+
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  
+  // Optional user link
+  userId    String?  @unique
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Vibe preferences (collected at signup)
+  tempo     Tempo?
+  foodStyle FoodStyle?
+  budget    BudgetLevel?
+  
+  // Preferred cities
+  preferredCities String[] @default([])
+  
+  // Status
+  status    WaitlistStatus @default(PENDING)
+  invitedAt DateTime?
+  
+  createdAt DateTime @default(now())
+  
+  @@map("waitlist")
+}
+
+enum WaitlistStatus {
+  PENDING
+  INVITED
+  CONVERTED
+}
+
+// ============================================
+// COLLECTIONS & DROPS
+// ============================================
+
+model Collection {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String   @db.Text
+  
+  // Type
+  type        CollectionType
+  
+  // Visibility
+  isPublic    Boolean  @default(false)
+  isFeatured  Boolean  @default(false)
+  
+  // Drop timing (for limited releases)
+  dropStartsAt DateTime?
+  dropEndsAt   DateTime?
+  
+  // Places in collection (stored as JSON for flexibility)
+  placeIds    String[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("collections")
+}
+
+enum CollectionType {
+  CITY_TOP_30     // Main city collection
+  THEMATIC        // e.g., "Bakery mornings", "Wine weekend"
+  SEASONAL        // e.g., "Summer terraces"
+  DROP            // Limited time release
+}

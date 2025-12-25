@@ -1,0 +1,9 @@
+export { default as Hero } from './Hero';
+export { default as TasteSection } from './TasteSection';
+export { default as HowItWorks } from './HowItWorks';
+export { default as VibePas } from './VibePas';
+export { default as ProofSection } from './ProofSection';
+export { default as CTASection } from './CTASection';
+export { default as Footer } from './Footer';
+export { default as PlaceCard } from './PlaceCard';
+export { default as MapView } from './MapView';
